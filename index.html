@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calcul de la fréquence de rotation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.application {
+    width: 100%;
+    max-width: 500px;
+    background: #222;
+    padding: 25px;
+    border-radius: 20px;
+    border: 2px solid #444;
+    text-align: center;
+}
+
+h1 {
+    color: #ff3333;
+    font-size: 27px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.materiaux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.materiaux button {
+    padding: 18px 8px;
+    background: #333;
+    color: white;
+    border: 2px solid #555;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.materiaux button.actif {
+    background: #d90000;
+    border-color: #ff5555;
+}
+
+.diametre {
+    margin-top: 25px;
+}
+
+.valeur {
+    color: #ff3333;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.saisie-diametre {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.saisie-diametre input {
+    width: 120px;
+    height: 55px;
+    background: #111;
+    color: #ff3333;
+    border: 2px solid #ff3333;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.saisie-diametre input:focus {
+    outline: 2px solid #ff5555;
+}
+
+.resultat {
+    margin-top: 30px;
+    padding: 25px 10px;
+    background: #080808;
+    border: 3px solid #e00000;
+    border-radius: 15px;
+}
+
+.resultat p {
+    color: #aaa;
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.vitesse {
+    color: #ff3333;
+    font-size: clamp(42px, 12vw, 65px);
+    font-weight: bold;
+}
+
+.unite {
+    font-size: 20px;
+    color: white;
+}
+
+footer {
+    margin-top: 25px;
+    color: #777;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="application">
+
+    <h1>Calcul de la fréquence de rotation</h1>
+
+    <h2>1. Choisir le matériau</h2>
+
+    <div class="materiaux">
+        <button class="actif" onclick="choisir('acier', this)">ACIER</button>
+        <button onclick="choisir('fonte', this)">FONTE</button>
+        <button onclick="choisir('bronze', this)">BRONZE</button>
+        <button onclick="choisir('laiton', this)">LAITON</button>
+    </div>
+
+    <h2>2. Diamètre du foret</h2>
+
+    <div class="diametre">
+
+        <div class="saisie-diametre">
+
+            <input
+                type="number"
+                id="diametre"
+                min="1"
+                max="50"
+                step="0.1"
+                value=""
+                oninput="calculer()"
+            >
+
+        </div>
+
+        <div class="valeur">mm</div>
+
+    </div>
+
+    <div class="resultat">
+        <p>FRÉQUENCE DE ROTATION</p>
+
+        <div class="vitesse" id="resultat">--</div>
+
+        <div class="unite">tr/min</div>
+    </div>
+
+    <footer>
+        Calculateur de fréquence de rotation
+    </footer>
+
+</div>
+
+<script>
+
+let materiau = "acier";
+
+const vitesses = {
+    acier: 22,
+    fonte: 22,
+    bronze: 50,
+    laiton: 60
+};
+
+function choisir(m, bouton) {
+
+    materiau = m;
+
+    document.querySelectorAll(".materiaux button")
+        .forEach(b => b.classList.remove("actif"));
+
+    bouton.classList.add("actif");
+
+    calculer();
+}
+
+function calculer() {
+
+    let d = parseFloat(
+        document.getElementById("diametre").value
+    );
+
+    if (isNaN(d) || d < 1 || d > 50) {
+        document.getElementById("resultat").textContent = "--";
+        return;
+    }
+
+    let v = vitesses[materiau];
+
+    let f = 1000 * v / (3.14 * d);
+
+    document.getElementById("resultat").textContent =
+        Math.round(f).toLocaleString("fr-FR");
+}
+
+// Calcul initial
+calculer();
+
+</script>
+
+</body>
+</html>
